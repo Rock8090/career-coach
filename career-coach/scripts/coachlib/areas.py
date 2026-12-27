@@ -35,7 +35,7 @@ def clean_area(raw, today):
 
 
 def score(area, today):
-    """Return fit, market and overall scores out of 100, plus confidence."""
+    """Return fit, market and overall scores out of 100, plus how complete the evidence is."""
     fit = sum(area["fit"][f] * w for f, w in rules.FIT_WEIGHTS.items()) / 5
     known = {f: w for f, w in rules.MARKET_WEIGHTS.items() if area["market"][f]["score"] is not None}
     market = None
@@ -44,14 +44,14 @@ def score(area, today):
     stale = [e["claim"] for m in area["market"].values() for e in m["evidence"]
              if (today - day(e["date"])).days > rules.EVIDENCE_STALE_DAYS]
     covered = sum(known.values())
-    confidence = "high" if covered == 100 and not stale else "medium" if covered >= 65 else "low"
+    coverage = "full" if covered == 100 and not stale else "partial" if covered >= 65 else "thin"
     # With no market research there is nothing to blend, so fit alone would
     # look better than it is. Rank such an area on half its fit score.
     overall = (rules.FIT_SHARE * fit + (1 - rules.FIT_SHARE) * market
                if market is not None else fit / 2)
     return {"id": area["id"], "name": area["name"], "fit": round(fit),
             "market": None if market is None else round(market), "overall": round(overall),
-            "confidence": confidence, "stale_sources": stale,
+            "coverage": coverage, "stale_sources": stale,
             "not_researched": [f for f in rules.MARKET_WEIGHTS if f not in known]}
 
 

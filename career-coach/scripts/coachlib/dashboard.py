@@ -107,9 +107,9 @@ def build(state, today):
         reached = funnel(state)
         out.append(card("Applications", table(["Applied", "Screen", "Interview", "Offer"], [list(reached.values())])))
     if state["areas"]:
-        out.append(card("Career areas compared", table(["Area", "Overall", "Fit", "Market", "Confidence"],
+        out.append(card("Career areas compared", table(["Area", "Overall", "Fit", "Market", "Sources"],
                         [(a["name"], a["overall"], a["fit"], "Not researched" if a["market"] is None else a["market"],
-                          a["confidence"]) for a in ranked(state, today)])))
+                          a["coverage"]) for a in ranked(state, today)])))
     title = escape(goal["role"]) if goal else "Career Coach"
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
             f"content='width=device-width,initial-scale=1'><title>{title}: progress</title><style>{STYLE}</style></head>"

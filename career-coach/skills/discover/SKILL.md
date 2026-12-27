@@ -34,4 +34,6 @@ Run `coach areas`. Show the ranking table, then for each of the top three:
 - how AI is changing the work
 - typical first roles, and the main reason it might not work
 
+The Sources column only says whether every factor has a recent source, not whether the sources are good. Say which ones are weak. If you inferred the interest scores, say so and check whether the order changes without them.
+
 Say which one you would choose and why. If two are too close to separate, say so. The choice is theirs: ask which area they want and how long they can give it, then follow the `roadmap` skill.

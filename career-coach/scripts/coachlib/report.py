@@ -12,9 +12,9 @@ def rows(headers, body):
 
 
 def areas(scores):
-    text = rows(["Rank", "Area", "Overall", "Fit", "Market", "Confidence"],
+    text = rows(["Rank", "Area", "Overall", "Fit", "Market", "Sources"],
                 [(n, s["name"], s["overall"], s["fit"], "not researched" if s["market"] is None else s["market"],
-                  s["confidence"]) for n, s in enumerate(scores, 1)])
+                  s["coverage"]) for n, s in enumerate(scores, 1)])
     notes = []
     for s in scores:
         if s["not_researched"]:

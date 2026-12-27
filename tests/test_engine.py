@@ -79,7 +79,7 @@ class Areas(unittest.TestCase):
         areas.set_areas(state, [area("Unknown", 5, **blank), area("Known", 4, 4)], START)
         result = areas.ranked(state, START)
         self.assertEqual(result[0]["name"], "Known")
-        self.assertEqual(result[1]["confidence"], "low")
+        self.assertEqual(result[1]["coverage"], "thin")
 
 
 class Marking(unittest.TestCase):
