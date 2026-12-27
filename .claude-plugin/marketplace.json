@@ -1,0 +1,14 @@
+{
+  "name": "career-coach",
+  "owner": {
+    "name": "Rock8090"
+  },
+  "description": "Career Coach plugin for Claude.",
+  "plugins": [
+    {
+      "name": "career-coach",
+      "source": "./career-coach",
+      "description": "Career area suggestions, roadmap, screening, daily tasks, scored mocks and a readiness score."
+    }
+  ]
+}

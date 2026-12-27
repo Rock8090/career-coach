@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Personal coaching data never belongs in git
+career-coach-data/

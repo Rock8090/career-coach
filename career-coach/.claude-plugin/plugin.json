@@ -1,0 +1,20 @@
+{
+  "name": "career-coach",
+  "displayName": "Career Coach",
+  "version": "0.1.0",
+  "description": "From background to job-ready by a date you choose: career area suggestions with sourced market evidence, a roadmap, a screening test, daily and weekly tasks, scored mock interviews and a readiness score.",
+  "author": {
+    "name": "Rock8090",
+    "url": "https://github.com/Rock8090"
+  },
+  "homepage": "https://github.com/Rock8090/career-coach",
+  "repository": "https://github.com/Rock8090/career-coach",
+  "license": "MIT",
+  "keywords": [
+    "career",
+    "roadmap",
+    "interview",
+    "study-plan",
+    "job-search"
+  ]
+}
